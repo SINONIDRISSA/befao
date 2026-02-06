@@ -1,0 +1,19 @@
+# Fichiers temporaires
+*.backup.html
+*.tmp
+*.log
+
+# Dossiers système
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environnement
+node_modules/
+.env
+.env.local

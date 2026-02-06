@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Création d'Entreprise - BEFAO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0A3D62;
+            --secondary-blue: #1B6B9E;
+            --accent-blue: #00A8E8;
+            --light-blue: #E3F2FD;
+            --dark-blue: #051A3F;
+            --gold: #D4AF37;
+            --text-dark: #1a1a2e;
+            --text-light: #f5f5f5;
+            --border-radius: 20px;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: #f9fafb;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 61, 98, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 168, 232, 0.2);
+            padding: 1rem 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-blue);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--accent-blue), #00C9FF);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: -40px auto 4rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            display: flex;
+            background: #f0f0f0;
+            height: 8px;
+        }
+
+        .progress-bar .progress {
+            background: linear-gradient(90deg, var(--accent-blue), #00C9FF);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .form-content {
+            padding: 4rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+        }
+
+        /* FORM GROUPS */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: var(--error);
+            margin-left: 3px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* FILE UPLOAD */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            border: 2px dashed var(--accent-blue);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.05), rgba(0, 201, 255, 0.05));
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            gap: 1rem;
+        }
+
+        .file-upload-label:hover {
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.1), rgba(0, 201, 255, 0.1));
+            border-color: #00C9FF;
+        }
+
+        .file-upload-icon {
+            font-size: 2rem;
+        }
+
+        .file-upload-text {
+            text-align: left;
+        }
+
+        .file-upload-text strong {
+            display: block;
+            color: var(--accent-blue);
+        }
+
+        .file-upload-text small {
+            color: #999;
+        }
+
+        .file-preview {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-preview-name {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .file-remove {
+            background: var(--error);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* ASSOCIATED PERSONS */
+        .associate-card {
+            background: linear-gradient(135deg, var(--light-blue), rgba(0, 168, 232, 0.05));
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .associate-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 3rem;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-prev {
+            background: #e0e0e0;
+            color: var(--text-dark);
+        }
+
+        .btn-prev:hover {
+            background: #d0d0d0;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--accent-blue), #00C9FF);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 168, 232, 0.3);
+        }
+
+        /* PAYMENT SECTION */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            padding: 2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-method:hover {
+            border-color: var(--accent-blue);
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.05), rgba(0, 201, 255, 0.05));
+        }
+
+        .payment-method.selected {
+            border-color: var(--accent-blue);
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.1), rgba(0, 201, 255, 0.1));
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-title {
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* VALIDATION MESSAGES */
+        .error-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: var(--error);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* SUCCESS SCREEN */
+        .success-screen {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .success-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .success-message {
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .success-details {
+            background: #f0fdf4;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--success);
+            text-align: left;
+        }
+
+        .success-details h3 {
+            color: var(--success);
+            margin-bottom: 1rem;
+        }
+
+        .success-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .success-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-menu {
+                gap: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .cta-btn {
+                display: none;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                right: 0;
+                flex-direction: column;
+                background: var(--primary-blue);
+                width: 100%;
+                text-align: center;
+                gap: 1rem;
+                padding: 2rem;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .nav-menu.active {
+                max-height: 500px;
+            }
+
+            .nav-menu a {
+                font-size: 1.1rem;
+                padding: 0.8rem 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+                margin-top: 60px;
+                min-height: 40vh;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .form-content {
+                padding: 1.5rem;
+                margin: 2rem 1rem;
+            }
+
+            .button-group {
+                flex-direction: column-reverse;
+                gap: 1rem;
+            }
+
+            .btn-prev {
+                order: auto;
+            }
+
+            .btn-next {
+                order: auto;
+            }
+
+            .btn-prev, .btn-next {
+                width: 100%;
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .step-indicator {
+                gap: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .step-dot {
+                width: 38px;
+                height: 38px;
+                font-size: 0.85rem;
+            }
+
+            .form-group {
+                margin-bottom: 1.2rem;
+            }
+
+            .form-group label {
+                font-size: 0.95rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+
+            .file-upload {
+                padding: 1.5rem;
+            }
+
+            .payment-method {
+                padding: 1rem;
+            }
+
+            .payment-method label {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+                letter-spacing: 0;
+            }
+
+            .nav-menu {
+                top: 60px;
+            }
+
+            .nav-menu a {
+                font-size: 1rem;
+            }
+
+            .hero {
+                min-height: 50vh;
+                padding: 1.5rem 1rem;
+                margin-top: 50px;
+            }
+
+            .hero h1 {
+                font-size: 1.4rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+            }
+
+            .form-content {
+                padding: 1rem;
+                margin: 1.5rem 1rem;
+                border-radius: 12px;
+            }
+
+            .form-group {
+                margin-bottom: 1rem;
+            }
+
+            .form-group label {
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.7rem;
+                font-size: 1rem;
+                border-radius: 8px;
+            }
+
+            .form-row {
+                gap: 0.5rem;
+            }
+
+            .step-indicator {
+                gap: 0.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .step-dot {
+                width: 35px;
+                height: 35px;
+                font-size: 0.75rem;
+            }
+
+            .button-group {
+                gap: 0.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .btn-prev, .btn-next {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+                width: 100%;
+                border-radius: 8px;
+            }
+
+            .success-screen {
+                padding: 1.5rem 1rem;
+                text-align: center;
+            }
+
+            .success-icon {
+                margin-bottom: 1.5rem;
+                width: 100%;
+            }
+
+            .success-screen h2 {
+                font-size: 1.4rem;
+                margin-bottom: 1rem;
+            }
+
+            .success-screen p {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .reference-number {
+                font-size: 1rem;
+                word-break: break-all;
+                padding: 0.8rem;
+            }
+
+            .summary-item {
+                padding: 0.8rem;
+                margin-bottom: 0.8rem;
+                text-align: left;
+            }
+
+            .summary-item strong {
+                font-size: 0.9rem;
+            }
+
+            .file-upload {
+                padding: 1rem;
+                border-radius: 8px;
+            }
+
+            .file-preview {
+                max-width: 80px;
+                max-height: 80px;
+                margin-top: 0.8rem;
+            }
+
+            .payment-methods {
+                gap: 0.8rem;
+            }
+
+            .payment-method {
+                padding: 0.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .payment-method label {
+                font-size: 0.9rem;
+            }
+
+            .payment-method input {
+                margin-right: 0.8rem;
+            }
+
+            .error-message {
+                font-size: 0.8rem;
+                padding: 0.6rem;
+                border-radius: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.7rem 0.8rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+                letter-spacing: 0;
+            }
+
+            .nav-menu {
+                gap: 0.8rem;
+                padding: 1.5rem;
+            }
+
+            .nav-menu a {
+                font-size: 0.95rem;
+                padding: 0.6rem 0;
+            }
+
+            .hamburger span {
+                width: 18px;
+                height: 2px;
+                margin: 3px 0;
+            }
+
+            .hero {
+                min-height: 45vh;
+                padding: 1rem;
+                margin-top: 50px;
+            }
+
+            .hero h1 {
+                font-size: 1.2rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .form-content {
+                padding: 0.8rem;
+                margin: 1rem 0.8rem;
+            }
+
+            .form-group {
+                margin-bottom: 0.8rem;
+            }
+
+            .form-group label {
+                font-size: 0.85rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.6rem;
+                font-size: 0.95rem;
+            }
+
+            .step-indicator {
+                gap: 0.4rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .step-dot {
+                width: 32px;
+                height: 32px;
+                font-size: 0.7rem;
+            }
+
+            .button-group {
+                gap: 0.5rem;
+                margin-top: 1rem;
+            }
+
+            .btn-prev, .btn-next {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.85rem;
+                border-radius: 6px;
+            }
+
+            .success-screen {
+                padding: 1rem 0.8rem;
+            }
+
+            .success-icon {
+                width: 60px;
+                height: 60px;
+                margin: 0 auto 1rem;
+            }
+
+            .success-screen h2 {
+                font-size: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .success-screen p {
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+            }
+
+            .reference-number {
+                font-size: 0.9rem;
+                padding: 0.6rem;
+                margin: 0.8rem 0;
+            }
+
+            .summary-item {
+                padding: 0.6rem;
+                margin-bottom: 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            .file-upload {
+                padding: 0.8rem;
+            }
+
+            .file-preview {
+                max-width: 70px;
+                max-height: 70px;
+            }
+
+            .payment-methods {
+                gap: 0.6rem;
+            }
+
+            .payment-method {
+                padding: 0.6rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .payment-method label {
+                font-size: 0.85rem;
+            }
+
+            .error-message {
+                font-size: 0.75rem;
+                padding: 0.5rem;
+            }
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .step-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            background: #e0e0e0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .step-dot.active {
+            background: linear-gradient(135deg, var(--accent-blue), #00C9FF);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 168, 232, 0.3);
+        }
+
+        .step-dot.completed {
+            background: var(--success);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">BEFAO</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <a href="index.html" class="cta-btn">← Retour</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Créez votre Entreprise</h1>
+        <p>Remplissez ce formulaire en ligne et laissez-nous gérer toutes les démarches administratives. Facile, rapide, sécurisé.</p>
+    </section>
+
+    <!-- FORM CONTAINER -->
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <div class="form-content">
+            <div class="step-indicator">
+                <div class="step-dot active" id="step1">1</div>
+                <div class="step-dot" id="step2">2</div>
+                <div class="step-dot" id="step3">3</div>
+                <div class="step-dot" id="step4">4</div>
+                <div class="step-dot" id="step5">5</div>
+            </div>
+
+            <form id="creationForm">
+                <!-- SECTION 1: IDENTITÉ DU DEMANDEUR -->
+                <div class="section active" data-section="1">
+                    <div class="section-title">
+                        <span class="section-icon">👤</span>
+                        Identité du Demandeur
+                    </div>
+                    <p style="color: #666; margin-bottom: 2rem;">Vos informations personnelles pour le suivi de votre dossier</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom <span class="required">*</span></label>
+                            <input type="text" id="nom" name="nom" required>
+                            <div class="error-message">Le nom est obligatoire</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom <span class="required">*</span></label>
+                            <input type="text" id="prenom" name="prenom" required>
+                            <div class="error-message">Le prénom est obligatoire</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <div class="error-message">Email invalide</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone <span class="required">*</span></label>
+                            <input type="tel" id="telephone" name="telephone" placeholder="+226 XX XX XX XX" required>
+                            <div class="error-message">Téléphone invalide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: INFORMATIONS ENTREPRISE -->
+                <div class="section" data-section="2">
+                    <div class="section-title">
+                        <span class="section-icon">🏢</span>
+                        Informations de l'Entreprise
+                    </div>
+                    <p style="color: #666; margin-bottom: 2rem;">Détails sur l'entreprise que vous souhaitez créer</p>
+
+                    <div class="form-group">
+                        <label for="denomination">Dénomination Sociale <span class="required">*</span></label>
+                        <input type="text" id="denomination" name="denomination" placeholder="Nom de votre entreprise" required>
+                        <div class="error-message">La dénomination est obligatoire</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activites">Description des Activités <span class="required">*</span></label>
+                        <textarea id="activites" name="activites" placeholder="Décrivez les activités principales de votre entreprise..." required></textarea>
+                        <div class="error-message">Les activités sont obligatoires</div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="forme">Forme Juridique <span class="required">*</span></label>
+                            <select id="forme" name="forme" required>
+                                <option value="">-- Sélectionner --</option>
+                                <option value="ei">Entreprise Individuelle</option>
+                                <option value="sarl">SARL (Société à Responsabilité Limitée)</option>
+                                <option value="sas">SAS (Société par Actions Simplifiée)</option>
+                                <option value="sa">SA (Société Anonyme)</option>
+                                <option value="association">Association</option>
+                            </select>
+                            <div class="error-message">La forme juridique est obligatoire</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bp">Boîte Postale (BP)</label>
+                            <input type="text" id="bp" name="bp" placeholder="Ex: 12345 Ouagadougou 01">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: ASSOCIÉS -->
+                <div class="section" data-section="3">
+                    <div class="section-title">
+                        <span class="section-icon">👥</span>
+                        Associés ou Actionnaires
+                    </div>
+                    <p style="color: #666; margin-bottom: 2rem;">Informations sur les personnes associées à l'entreprise</p>
+
+                    <div class="form-group">
+                        <label for="nbAssocies">Nombre de Personnes Associées <span class="required">*</span></label>
+                        <input type="number" id="nbAssocies" name="nbAssocies" min="1" max="20" value="1" required>
+                        <small style="color: #999;">Personne 1 = vous (demandeur principal)</small>
+                    </div>
+
+                    <div id="associesContainer"></div>
+                </div>
+
+                <!-- SECTION 4: DOCUMENTS -->
+                <div class="section" data-section="4">
+                    <div class="section-title">
+                        <span class="section-icon">📄</span>
+                        Documents à Joindre
+                    </div>
+                    <p style="color: #666; margin-bottom: 2rem;">Joignez les documents requis en PDF, JPG ou PNG</p>
+
+                    <div class="form-group">
+                        <label>Contrat de Bail ou Justificatif de Siège (Optionnel)</label>
+                        <div class="file-upload">
+                            <input type="file" id="bail" name="bail" accept=".pdf,.jpg,.png">
+                            <label for="bail" class="file-upload-label">
+                                <span class="file-upload-icon">📎</span>
+                                <div class="file-upload-text">
+                                    <strong>Cliquez pour uploader</strong>
+                                    <small>ou glissez-déposez votre fichier (Max 8 Mo)</small>
+                                </div>
+                            </label>
+                            <div id="bailPreview"></div>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)); padding: 1.5rem; border-radius: 10px; border-left: 4px solid var(--success); margin-top: 2rem;">
+                        <strong style="color: var(--success);">✓ Documents automatiquement vérifiés</strong>
+                        <p style="font-size: 0.95rem; color: #666; margin-top: 0.5rem;">Nos experts vérifieront tous vos documents et vous demanderont des compléments si nécessaire.</p>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: PAIEMENT & RÉSUMÉ -->
+                <div class="section" data-section="5">
+                    <div class="section-title">
+                        <span class="section-icon">💳</span>
+                        Résumé & Paiement
+                    </div>
+                    <p style="color: #666; margin-bottom: 2rem;">Vérifiez votre résumé et choisissez votre mode de paiement</p>
+
+                    <div style="background: var(--light-blue); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 8px; vertical-align: middle;"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>Résumé de votre demande</h3>
+                        <div id="summaryContent" style="color: #666; line-height: 1.8;"></div>
+                    </div>
+
+                    <h3 style="color: var(--primary-blue); margin: 2rem 0 1rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 8px; vertical-align: middle;"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v12M9 9h6a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2"></path></svg>Tarif</h3>
+                    <div style="background: white; padding: 1.5rem; border: 2px solid var(--accent-blue); border-radius: 15px; margin-bottom: 2rem; text-align: center;">
+                        <div style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Prix de la création d'entreprise</div>
+                        <div style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 800; color: var(--accent-blue);">49,999 F CFA</div>
+                        <div style="font-size: 0.85rem; color: #999; margin-top: 0.5rem;">+ Bonus: Logo + Carte de visite + Formation marketing digital</div>
+                    </div>
+
+                    <h3 style="color: var(--primary-blue); margin: 2rem 0 1rem;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; margin-right: 8px; vertical-align: middle;"><path d="M12 2L2 7v4h20V7l-10-5z"></path><rect x="2" y="11" width="20" height="10" rx="1"></rect><line x1="6" y1="11" x2="6" y2="21"></line><line x1="12" y1="11" x2="12" y2="21"></line><line x1="18" y1="11" x2="18" y2="21"></line></svg>Mode de Paiement</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method" onclick="selectPayment('orange')">
+                            <div class="payment-icon">🟠</div>
+                            <div class="payment-title">Orange Money</div>
+                            <div class="payment-desc">Paiement sécurisé et instantané</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('moov')">
+                            <div class="payment-icon">🔵</div>
+                            <div class="payment-title">Moov Money</div>
+                            <div class="payment-desc">Paiement sécurisé et instantané</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('coris')">
+                            <div class="payment-icon">💜</div>
+                            <div class="payment-title">Coris Money</div>
+                            <div class="payment-desc">Paiement sécurisé et instantané</div>
+                        </div>
+                        <div class="payment-method" onclick="selectPayment('agence')">
+                            <div class="payment-icon">🏪</div>
+                            <div class="payment-title">Payer en Agence</div>
+                            <div class="payment-desc">Espèces ou virement bancaire</div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="selectedPayment" name="selectedPayment">
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-prev" id="prevBtn" style="display:none;" onclick="changeSection(-1)">← Précédent</button>
+                    <button type="button" class="btn btn-next" id="nextBtn" onclick="changeSection(1)">Suivant →</button>
+                    <button type="submit" class="btn btn-next" id="submitBtn" style="display:none;">Soumettre ma Demande</button>
+                </div>
+            </form>
+
+            <!-- SUCCESS SCREEN -->
+            <div class="section" data-section="success" style="display: none;">
+                <div class="success-screen">
+                    <div class="success-icon"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--accent-blue);"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+                    <div class="success-title">Demande Soumise avec Succès!</div>
+                    <div class="success-message">
+                        Votre dossier de création d'entreprise a été enregistré.<br>
+                        Vous recevrez bientôt une confirmation par email et SMS.
+                    </div>
+                    <div class="success-details">
+                        <h3>📌 Détails de votre demande</h3>
+                        <div class="success-detail-item">
+                            <span>Référence:</span>
+                            <strong id="refNumber">REF-2026-XXXXXX</strong>
+                        </div>
+                        <div class="success-detail-item">
+                            <span>Demandeur:</span>
+                            <strong id="demandeurName">Nom Prénom</strong>
+                        </div>
+                        <div class="success-detail-item">
+                            <span>Entreprise:</span>
+                            <strong id="entrepriseName">Nom de l'entreprise</strong>
+                        </div>
+                        <div class="success-detail-item">
+                            <span>Montant:</span>
+                            <strong>49,999 F CFA</strong>
+                        </div>
+                        <div class="success-detail-item">
+                            <span>Mode de paiement:</span>
+                            <strong id="paymentMode">-</strong>
+                        </div>
+                        <div class="success-detail-item">
+                            <span>Statut:</span>
+                            <strong style="color: var(--success);">En cours de traitement ⏳</strong>
+                        </div>
+                    </div>
+
+                    <div style="background: #fef3c7; padding: 1.5rem; border-radius: 15px; margin-bottom: 2rem; border-left: 4px solid #f59e0b; text-align: left;">
+                        <strong style="color: #92400e;">📧 Prochaines Étapes</strong>
+                        <ul style="margin-top: 1rem; color: #666; line-height: 1.8;">
+                            <li>✓ Vérification de vos documents</li>
+                            <li>✓ Montage du dossier</li>
+                            <li>✓ Dépôt auprès des ministères</li>
+                            <li>✓ Suivi et demandes de compléments si nécessaire</li>
+                            <li>✓ Livraison de vos documents finaux</li>
+                        </ul>
+                    </div>
+
+                    <button class="cta-btn" onclick="window.location.href='index.html'">← Retour à l'Accueil</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 5;
+        let formData = {};
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // Show/hide sections
+        function showSection(sectionNum) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            const section = document.querySelector(`[data-section="${sectionNum}"]`);
+            if (section) section.classList.add('active');
+
+            // Update step indicators
+            document.querySelectorAll('.step-dot').forEach((dot, index) => {
+                dot.classList.remove('active', 'completed');
+                if (index + 1 === sectionNum) {
+                    dot.classList.add('active');
+                } else if (index + 1 < sectionNum) {
+                    dot.classList.add('completed');
+                }
+            });
+
+            // Update buttons
+            document.getElementById('prevBtn').style.display = currentSection === 1 ? 'none' : 'block';
+            document.getElementById('nextBtn').style.display = currentSection === totalSections ? 'none' : 'block';
+            document.getElementById('submitBtn').style.display = currentSection === totalSections ? 'block' : 'none';
+
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Change section
+        function changeSection(direction) {
+            if (direction === 1 && !validateCurrentSection()) return;
+
+            if (currentSection === 3) {
+                generateAssociateFields();
+            }
+
+            if (currentSection === 5) {
+                updateSummary();
+            }
+
+            currentSection += direction;
+            if (currentSection < 1) currentSection = 1;
+            if (currentSection > totalSections) currentSection = totalSections;
+            
+            showSection(currentSection);
+        }
+
+        // Validate current section
+        function validateCurrentSection() {
+            let isValid = true;
+            const currentForm = document.querySelector(`[data-section="${currentSection}"]`);
+            
+            currentForm.querySelectorAll('[required]').forEach(field => {
+                if (!field.value.trim()) {
+                    field.closest('.form-group').classList.add('error');
+                    isValid = false;
+                } else {
+                    field.closest('.form-group').classList.remove('error');
+                }
+            });
+
+            return isValid;
+        }
+
+        // Generate associate fields
+        function generateAssociateFields() {
+            const nbAssocies = parseInt(document.getElementById('nbAssocies').value);
+            const container = document.getElementById('associesContainer');
+            container.innerHTML = '';
+
+            for (let i = 1; i <= nbAssocies; i++) {
+                const associateCard = document.createElement('div');
+                associateCard.className = 'associate-card';
+                associateCard.innerHTML = `
+                    <div class="associate-number">Personne ${i}${i === 1 ? ' (Demandeur Principal)' : ''}</div>
+                    
+                    <div class="form-group">
+                        <label>CNIB ou Passeport <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" id="cnib${i}" name="cnib${i}" accept=".pdf,.jpg,.png" required>
+                            <label for="cnib${i}" class="file-upload-label">
+                                <span class="file-upload-icon">📎</span>
+                                <div class="file-upload-text">
+                                    <strong>CNIB/Passeport</strong>
+                                    <small>(Max 5 Mo)</small>
+                                </div>
+                            </label>
+                            <div id="cnibPreview${i}"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Extrait de Naissance <span class="required">*</span></label>
+                        <div class="file-upload">
+                            <input type="file" id="naissance${i}" name="naissance${i}" accept=".pdf,.jpg,.png" required>
+                            <label for="naissance${i}" class="file-upload-label">
+                                <span class="file-upload-icon">📎</span>
+                                <div class="file-upload-text">
+                                    <strong>Extrait de Naissance</strong>
+                                    <small>(Max 5 Mo)</small>
+                                </div>
+                            </label>
+                            <div id="naissancePreview${i}"></div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(associateCard);
+            }
+
+            // Add file preview listeners
+            document.querySelectorAll('[id^="cnib"], [id^="naissance"]').forEach(input => {
+                input.addEventListener('change', handleFileSelect);
+            });
+        }
+
+        // Handle file selection
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            const previewId = e.target.id + 'Preview';
+            const previewDiv = document.getElementById(previewId);
+
+            if (file) {
+                const fileName = file.name;
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                
+                previewDiv.innerHTML = `
+                    <div class="file-preview">
+                        <span class="file-preview-name">✓ ${fileName} (${fileSize} Mo)</span>
+                        <button type="button" class="file-remove" onclick="removeFile('${e.target.id}')">Retirer</button>
+                    </div>
+                `;
+            }
+        }
+
+        function removeFile(inputId) {
+            document.getElementById(inputId).value = '';
+            document.getElementById(inputId + 'Preview').innerHTML = '';
+        }
+
+        // Select payment method
+        function selectPayment(method) {
+            document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+            event.target.closest('.payment-method').classList.add('selected');
+            document.getElementById('selectedPayment').value = method;
+
+            const labels = {
+                orange: '🟠 Orange Money',
+                moov: '🔵 Moov Money',
+                coris: '💜 Coris Money',
+                agence: '🏪 Payer en Agence'
+            };
+            document.getElementById('paymentMode').textContent = labels[method];
+        }
+
+        // Update summary
+        function updateSummary() {
+            const summary = `
+                <div><strong>Demandeur:</strong> ${document.getElementById('nom').value} ${document.getElementById('prenom').value}</div>
+                <div><strong>Email:</strong> ${document.getElementById('email').value}</div>
+                <div><strong>Téléphone:</strong> ${document.getElementById('telephone').value}</div>
+                <div style="margin-top: 1rem;"><strong>Entreprise:</strong> ${document.getElementById('denomination').value}</div>
+                <div><strong>Forme juridique:</strong> ${document.getElementById('forme').options[document.getElementById('forme').selectedIndex].text}</div>
+                <div><strong>Activités:</strong> ${document.getElementById('activites').value.substring(0, 100)}...</div>
+                <div><strong>Nombre d'associés:</strong> ${document.getElementById('nbAssocies').value}</div>
+            `;
+            document.getElementById('summaryContent').innerHTML = summary;
+            document.getElementById('demandeurName').textContent = document.getElementById('nom').value + ' ' + document.getElementById('prenom').value;
+            document.getElementById('entrepriseName').textContent = document.getElementById('denomination').value;
+        }
+
+        // Form submission
+        document.getElementById('creationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Generate reference number
+            const refNumber = 'REF-' + new Date().getFullYear() + '-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+            document.getElementById('refNumber').textContent = refNumber;
+
+            // Show success screen
+            document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+            document.querySelector('[data-section="success"]').style.display = 'block';
+            document.querySelector('.button-group').style.display = 'none';
+            document.querySelector('.step-indicator').style.display = 'none';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // In production, you would send the form data to your backend here
+            console.log('Form submitted!');
+        });
+
+        // Initialize
+        document.getElementById('nbAssocies').addEventListener('change', function() {
+            generateAssociateFields();
+        });
+
+        showSection(1);
+        generateAssociateFields();
+    </script>
+</body>
+</html>
